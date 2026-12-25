@@ -16,6 +16,7 @@ from .model import (
     Review,
     Template,
     TopLevelMap,
+    EDNListTemplate,
 )
 
 __all__ = ["FieldType", "MochiAttachment", "MochiCard", "MochiDeckRef", "MochiField", "MochiFile", "MochiTemplateRef"]
@@ -107,6 +108,12 @@ class MochiFile:
         self._root.decks.append(Deck(name=name, id=deck_id, cards=cards))
         return MochiDeckRef(id=deck_id)
 
+
+    def decks(self) -> None | list[Deck]:
+        return self._root.decks
+
+    def templates(self) -> None | EDNListTemplate:
+        return self._root.templates
 
     def _get_deck_by_ref(self, ref: MochiDeckRef) -> Deck:
         if self._root.decks is not None:
