@@ -48,4 +48,8 @@ if __name__ == "__main__":
 
 Taken from one of the examples in [./example](./example), attachments are also supported, see the `multimodal_deck.py` example.
 
+## Todo
+
+- Individual cards currently don't have attachment relations, this doesn't matter right now though, but seems incorrect?
+
 License is [BSD-3-Clause](./LICENSE).
