@@ -115,6 +115,9 @@ class MochiFile:
     def templates(self) -> None | EDNListTemplate:
         return self._root.templates
 
+    def attachments(self) -> dict[str, MochiAttachment]:
+        return self._files
+
     def _get_deck_by_ref(self, ref: MochiDeckRef) -> Deck:
         if self._root.decks is not None:
             for v in self._root.decks:
